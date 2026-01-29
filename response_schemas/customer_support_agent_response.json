@@ -1,0 +1,60 @@
+{
+  "agent_name": "Customer Support Agent",
+  "agent_id": "697b082923e56dc88c1ffba7",
+  "agent_purpose": "assistant",
+  "description": "Provides customer support responses with answer text, knowledge base sources, confidence score, and follow-up question suggestions",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "answer": "string",
+      "sources": [
+        "any"
+      ],
+      "confidence": "number",
+      "follow_up_suggestions": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "answer": "Hello! How can I assist you today? If you have any questions or need help with our services, please let me know and I'll be happy to help.",
+      "sources": [],
+      "confidence": 0.95,
+      "follow_up_suggestions": [
+        "Can you help me with my account settings?",
+        "How do I reset my password?",
+        "What are your customer support hours?"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Customer Support Agent",
+      "timestamp": "2024-06-10T16:36:07Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-29T07:12:48.370476",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "answer": "Hello! How can I assist you today? If you have any questions or need help with our services, please let me know and I'll be happy to help.",
+      "sources": [],
+      "confidence": 0.95,
+      "follow_up_suggestions": [
+        "Can you help me with my account settings?",
+        "How do I reset my password?",
+        "What are your customer support hours?"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Customer Support Agent",
+      "timestamp": "2024-06-10T16:36:07Z"
+    }
+  }
+}

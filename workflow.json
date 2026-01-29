@@ -1,0 +1,78 @@
+{
+  "workflow": {
+    "name": "Customer Support System",
+    "description": "Single-agent customer support system with knowledge base",
+    "type": "single_agent",
+    "nodes": [
+      {
+        "id": "user_input",
+        "type": "Input",
+        "label": "Customer Query",
+        "nodeCategory": "input",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "support_agent",
+        "type": "Agent",
+        "label": "Customer Support Agent",
+        "nodeCategory": "agent",
+        "position": { "x": 400, "y": 200 },
+        "agent_id": "697b082923e56dc88c1ffba7",
+        "agent_name": "Customer Support Agent"
+      },
+      {
+        "id": "response_output",
+        "type": "Output",
+        "label": "Support Response",
+        "nodeCategory": "end",
+        "position": { "x": 700, "y": 200 }
+      }
+    ],
+    "edges": [
+      {
+        "source": "user_input",
+        "target": "support_agent"
+      },
+      {
+        "source": "support_agent",
+        "target": "response_output"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "697b082923e56dc88c1ffba7",
+      "name": "Customer Support Agent",
+      "type": "single",
+      "description": "Answers customer queries by searching website knowledge base, maintains conversation context, provides helpful and accurate responses in a friendly tone",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "rag_id": "697b0818b8b4bafdd041482b",
+      "rag_name": "customersupportwebsitekbru1x",
+      "features": [
+        "KNOWLEDGE_BASE",
+        "MEMORY"
+      ],
+      "response_schema": "response_schemas/customer_support_agent_response.json"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "697b0818b8b4bafdd041482b",
+      "rag_name": "customersupportwebsitekbru1x",
+      "name": "Customer Support Website KB",
+      "description": "Knowledge base containing website content for customer support queries and FAQs",
+      "status": "empty",
+      "note": "Ready for content ingestion - user will provide website URL"
+    }
+  ],
+  "metadata": {
+    "created_at": "2026-01-29T00:00:00Z",
+    "total_agents": 1,
+    "workflow_type": "single_agent",
+    "has_manager": false
+  }
+}
